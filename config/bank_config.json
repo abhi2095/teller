@@ -1,12 +1,29 @@
 {
   "bank_name": "Mumbai Bank",
-  "product": "Credit Card",
+  "card_product": "Select Card",
+  "default_customer_name": "Priya Nair",
+  "dpd_days": 26,
+  "prior_broken_ptp": {
+    "exists": false,
+    "promised_date": "last Friday",
+    "promised_amount": "Rs 5,000"
+  },
   "interest_rate_monthly_pct": 3.5,
   "late_fee_inr": 750,
   "late_fee_threshold_inr": 10000,
   "payment_reflection_working_days": 2,
   "max_bot_sentences_per_turn": 2,
-  "max_call_duration_sec": 180,
-  "hard_transfer_triggers": ["abuse", "medical_emergency", "job_loss"],
-  "off_topic_refusal_script": "I'm only here for your pending payment. For other queries, please visit a branch or call the helpline."
+  "max_comprehension_retries": 2,
+  "off_topic_refusal_script": "I'm only here for your pending payment. For other queries, please visit a branch or call the helpline.",
+  "payment_methods_script": "You can pay in two ways: inside the mobile app under the Cards section by clicking Pay Due Amount, or we can send you a direct payment link. Please call us back if you need any assistance or face any issue with the payment.",
+  "dpd_tone_rules": {
+    "1-10": "Warm, light reminder assuming they simply missed the due date.",
+    "11-20": "Polite but firmer urgency; gently remind them that 3.5% monthly interest continues to accrue and lock a specific date.",
+    "21-30": "High-priority resolution tone (still zero legal or credit score threats); proactively check if they have a financial hardship or need a human specialist callback."
+  },
+  "approved_faqs": {
+    "partial_payment": "You can make a partial payment or pay the minimum due, though 3.5% monthly interest will still apply on the remaining unpaid balance.",
+    "overpayment": "Any overpayment stays as a credit balance on your card and adjusts automatically against future bills.",
+    "payment_modes": "You can pay via UPI, NetBanking, or Debit Card inside the app's Cards section, or through a direct payment link."
+  }
 }

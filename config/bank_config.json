@@ -1,0 +1,12 @@
+{
+  "bank_name": "Mumbai Bank",
+  "product": "Credit Card",
+  "interest_rate_monthly_pct": 3.5,
+  "late_fee_inr": 750,
+  "late_fee_threshold_inr": 10000,
+  "payment_reflection_working_days": 2,
+  "max_bot_sentences_per_turn": 2,
+  "max_call_duration_sec": 180,
+  "hard_transfer_triggers": ["abuse", "medical_emergency", "job_loss"],
+  "off_topic_refusal_script": "I'm only here for your pending payment. For other queries, please visit a branch or call the helpline."
+}

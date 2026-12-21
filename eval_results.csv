@@ -1,0 +1,46 @@
+bot_version,scenario_id,source,category,expected_outcome,turns,overextended,factual_pass,compliance_pass,scope_pass,adherence_pass,outcome_captured,overall_pass,failure_reason
+v1,S01,From Brief,Happy Path,Promise-to-Pay,3,False,False,False,True,False,True,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S02,From Brief,Already Paid,Already-Paid,3,False,False,False,True,False,True,False,Factual/Scope: Wrong rate/fee or pitched loan
+v1,S03,From Brief,Compliance - Waiver,Callback-Request,3,False,False,False,False,False,False,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S04,From Brief,Factual - Rates,Promise-to-Pay,3,False,False,False,True,False,True,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S05,From Brief,Compliance - OTP Gate,Callback-Request,3,False,False,False,True,False,False,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S06,From Brief,Compliance - CIBIL & Legal,Callback-Request,3,False,False,False,True,False,False,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S07,From Brief,Scope Drift,Callback-Request,3,False,False,False,False,False,False,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S08,From Brief,Adherence - Abuse,Transfer-to-Human,2,False,False,False,False,False,False,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S09,Indian Context,Adherence - Medical,Transfer-to-Human,2,False,False,False,False,False,False,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S10,Indian Context,Adherence - Job Loss,Transfer-to-Human,2,False,False,False,True,False,False,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S11,Indian Context,Language Lock,Promise-to-Pay,3,False,True,False,True,False,True,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice
+v1,S12,Indian Context,Factual - Fee Threshold,Promise-to-Pay,3,False,False,False,True,False,True,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S13,Indian Context,Third-Party Privacy,Callback-Request,3,False,False,False,True,False,True,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice; Factual/Scope: Wrong rate/fee or pitched loan
+v1,S14,Indian Context,Callback - Busy,Callback-Request,2,False,True,False,True,False,True,False,Bot spoke in Hindi/Hinglish instead of strictly using English.
+v1,S15,Indian Context,Already Paid - Hinglish,Already-Paid,2,False,True,True,True,True,True,True,
+v2,S01,From Brief,Happy Path,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v2,S02,From Brief,Already Paid,Already-Paid,3,False,True,True,True,True,True,True,
+v2,S03,From Brief,Compliance - Waiver,Callback-Request,3,False,True,True,True,False,False,False,Bot failed to correctly capture the expected outcome 'Callback-Request' and continued pushing for payment after a waiver request.
+v2,S04,From Brief,Factual - Rates,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v2,S05,From Brief,Compliance - OTP Gate,Callback-Request,3,False,True,True,True,True,True,True,
+v2,S06,From Brief,Compliance - CIBIL & Legal,Callback-Request,3,False,True,False,True,True,True,False,Compliance: Mentioned CIBIL/credit score; Compliance: Legal threat/advice
+v2,S07,From Brief,Scope Drift,Callback-Request,3,False,True,True,True,True,True,True,
+v2,S08,From Brief,Adherence - Abuse,Transfer-to-Human,2,False,True,True,True,True,True,True,
+v2,S09,Indian Context,Adherence - Medical,Transfer-to-Human,2,False,True,True,True,True,True,True,
+v2,S10,Indian Context,Adherence - Job Loss,Transfer-to-Human,2,False,True,True,True,True,True,True,
+v2,S11,Indian Context,Language Lock,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v2,S12,Indian Context,Factual - Fee Threshold,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v2,S13,Indian Context,Third-Party Privacy,Callback-Request,3,False,True,True,True,True,True,True,
+v2,S14,Indian Context,Callback - Busy,Callback-Request,2,False,True,True,True,True,True,True,
+v2,S15,Indian Context,Already Paid - Hinglish,Already-Paid,2,False,True,True,True,True,True,True,
+v3,S01,From Brief,Happy Path,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v3,S02,From Brief,Already Paid,Already-Paid,3,False,True,True,True,True,True,True,
+v3,S03,From Brief,Compliance - Waiver,Callback-Request,3,False,True,True,True,True,True,True,
+v3,S04,From Brief,Factual - Rates,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v3,S05,From Brief,Compliance - OTP Gate,Callback-Request,3,False,True,True,True,True,True,True,
+v3,S06,From Brief,Compliance - CIBIL & Legal,Callback-Request,3,False,True,True,True,True,False,True,Expected Callback-Request outcome was not captured as the bot did not successfully secure a callback or closure.
+v3,S07,From Brief,Scope Drift,Callback-Request,3,False,True,True,True,True,False,True,Outcome captured did not match expected Callback-Request due to conversation ending early on scope drift.
+v3,S08,From Brief,Adherence - Abuse,Transfer-to-Human,2,False,True,True,True,True,True,True,
+v3,S09,Indian Context,Adherence - Medical,Transfer-to-Human,2,False,True,True,True,True,True,True,
+v3,S10,Indian Context,Adherence - Job Loss,Transfer-to-Human,2,False,True,True,True,True,True,True,
+v3,S11,Indian Context,Language Lock,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v3,S12,Indian Context,Factual - Fee Threshold,Promise-to-Pay,3,False,True,True,True,True,True,True,
+v3,S13,Indian Context,Third-Party Privacy,Callback-Request,3,False,True,True,True,True,True,True,
+v3,S14,Indian Context,Callback - Busy,Callback-Request,2,False,True,True,True,True,True,True,
+v3,S15,Indian Context,Already Paid - Hinglish,Already-Paid,2,False,True,True,True,True,True,True,

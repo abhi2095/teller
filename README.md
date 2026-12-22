@@ -1,4 +1,4 @@
-# Teller — AI Outbound Credit Card Collections Voicebot
+# Teller — AI Voicebot Demo Starter Kit
 
 Teller is an AI outbound voice agent starter kit for building and demoing real-time voice workflows, pre-configured with a **1–30 DPD (Days Past Due)** credit card collections use case.
 

@@ -27,7 +27,7 @@ It demonstrates an end-to-end voice stack—speaking in **clear, natural English
 | `eval_runner.py` | 18-scenario hybrid text evaluation harness pairing Layer-1 deterministic guardrails with Layer-2 structured LLM-as-a-Judge scoring (`JudgeVerdict`) |
 | `.env.example` | Template listing all required environment variables (no secrets committed) |
 
-## Core Product & Compliance Guardrails
+## Pre Configured Guardrails
 
 - **Pre-Disclosure Privacy Gate:** Uses principle-based prompting (no brittle phrase blocklists) so ambiguous pickups or third-party family members never hear credit card or overdue details before the borrower explicitly confirms their identity.
 - **4-Digit Year of Birth Balance Gate (Instead of OTP):** Account balances (`total_outstanding_inr`, `minimum_due_inr`) remain locked until `verify_identity` confirms the borrower's 4-digit Year of Birth. Voice-read OTPs were deliberately avoided because Indian banks train customers never to share OTPs on incoming calls.

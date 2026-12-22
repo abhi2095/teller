@@ -1,4 +1,22 @@
-venv/
+
+# Environment & secrets
 .env
+.env.local
+
+# Python & virtual environments
+venv/
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+
+# Eval outputs & local data
+*.csv
+
+# Audio recordings & logs
+*.log
+
+# OS / IDE clutter
+.DS_Store
+.vscode/
+.idea/

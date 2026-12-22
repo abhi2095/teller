@@ -7,6 +7,19 @@ STT_INR_PER_MIN = 0.49
 TTS_INR_PER_1K_CHARS = 3.00
 LLM_EST_INR_PER_TURN = 0.06
 
+_SUPABASE_CLIENT = None
+
+
+def _get_supabase_client():
+    global _SUPABASE_CLIENT
+    url = os.getenv("SUPABASE_URL")
+    key = os.getenv("SUPABASE_KEY")
+    if not url or not key:
+        return None
+    if _SUPABASE_CLIENT is None:
+        _SUPABASE_CLIENT = create_client(url, key)
+    return _SUPABASE_CLIENT
+
 
 def estimate_cost_inr(duration_sec: float, bot_chars: int, turn_count: int) -> float:
     stt_cost = (duration_sec / 60.0) * STT_INR_PER_MIN
@@ -44,16 +57,16 @@ def save_call_outcome(payload: dict) -> dict:
     details["failure_reason"] = failure_reason
     payload["outcome_details"] = details
 
-    supabase_url = os.getenv("SUPABASE_URL")
-    supabase_key = os.getenv("SUPABASE_KEY")
     webhook_url = os.getenv("WEBHOOK_URL", "").strip()
-
     result = {"supabase": "skipped", "webhook": "skipped", "audit": audit_status}
 
-    if supabase_url and supabase_key:
-        client = create_client(supabase_url, supabase_key)
-        client.table("call_outcomes").insert(payload).execute()
-        result["supabase"] = "saved"
+    client = _get_supabase_client()
+    if client is not None:
+        try:
+            client.table("call_outcomes").insert(payload).execute()
+            result["supabase"] = "saved"
+        except Exception as e:
+            result["supabase"] = f"error: {e}"
 
     if webhook_url:
         try:

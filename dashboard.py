@@ -11,16 +11,13 @@ from supabase import create_client
 
 load_dotenv()
 
-st.set_page_config(page_title="Teller — Mumbai Bank Collections Voicebot", layout="wide")
-st.title("Teller — Collections Voicebot & Ops Dashboard")
-st.caption("LiveKit WebRTC + Sarvam (Saaras v4 / Bulbul v3) + Gemini 3.5 Flash-Lite + Supabase")
-
-tab_call, tab_ops, tab_audit, tab_evals, tab_cfg = st.tabs([
+st.set_page_config(page_title="Teller — Tokyo Bank", layout="wide")
+st.title("Teller — Tokyo Bank Collection Agent")
+tab_call, tab_ops, tab_audit, tab_evals = st.tabs([
     "1. Outbound Dialer",
-    "2. Ops KPIs (Supabase)",
-    "3. Bank Call Audit Log",
-    "4. Eval Progression (v1 → v3)",
-    "5. Bank Config Schema",
+    "2. Dashboard",
+    "3. Audit Log",
+    "4. Eval Scenarios",
 ])
 
 
@@ -34,44 +31,53 @@ def fetch_supabase_calls():
 
 with tab_call:
     cfg_path = Path("config/bank_config.json")
-    cfg_data = json.loads(cfg_path.read_text())
+    cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    crm_accounts = cfg_data["crm_accounts"]
 
-    borrowers = {
-        "Abhishek Mishra — 14 DPD (Mid-bucket)": {"name": "Abhishek Mishra", "card": "Mumbai Bank Ashwa Credit Card", "dpd": 14, "broken": False},
-        "Rahul Sharma — 5 DPD (Early Reminder)": {"name": "Rahul Sharma", "card": "Mumbai Bank Platinum Card", "dpd": 5, "broken": False},
-        "Priya Nair — 26 DPD (Late High-Priority)": {"name": "Priya Nair", "card": "Mumbai Bank Select Card", "dpd": 26, "broken": False},
-        "Vikram Rao — 18 DPD (Prior Broken PTP)": {"name": "Vikram Rao", "card": "Mumbai Bank Ashwa Credit Card", "dpd": 18, "broken": True},
-    }
+    account_labels = {}
+    for acc_id, acc in crm_accounts.items():
+        ptp_tag = " | Prior Broken PTP" if acc["prior_broken_ptp"]["exists"] else ""
+        label = f"{acc['customer_name']} — {acc['dpd_days']} DPD (₹{acc['total_outstanding_inr']:,} due{ptp_tag})"
+        account_labels[label] = acc_id
 
-    st.markdown("#### Outbound Dialer — CRM Account Context")
-    st.caption("Keep `python agent.py dev` running in Terminal 1. Demo OTP for balance verification: **4821**")
-    selected = st.selectbox("Select Borrower from Collections Queue", list(borrowers.keys()))
-    b = borrowers[selected]
+    label_list = list(account_labels.keys())
+    current_id = cfg_data.get("active_account_id", "priya_nair")
+    default_idx = next((i for i, k in enumerate(label_list) if account_labels[k] == current_id), 0)
 
-    col1, col2, col3, col4 = st.columns([2, 2, 1, 1.5])
-    cust_name = col1.text_input("Customer Name", value=b["name"])
-    card_name = col2.text_input("Card Product", value=b["card"])
-    dpd_val = col3.number_input("Days Overdue (DPD)", min_value=1, max_value=30, value=int(b["dpd"]))
-    broken_ptp = col4.checkbox("Prior Broken PTP?", value=bool(b["broken"]))
+    st.markdown("#### Customers")
+    selected_label = st.selectbox("Select Borrower", label_list, index=default_idx)
+    selected_id = account_labels[selected_label]
+    acc = crm_accounts[selected_id]
+
+    st.caption(
+        f"Demo Year of Birth for **{acc['customer_name']}**: **{acc['year_of_birth']}**"
+    )
+
+    c1, c2, c3, c4, c5 = st.columns(5)
+    c1.metric("Customer", acc["customer_name"])
+    c2.metric("Days Overdue (DPD)", f"{acc['dpd_days']} days")
+    c3.metric("Total Outstanding", f"₹{acc['total_outstanding_inr']:,}")
+    c4.metric("Minimum Due", f"₹{acc['minimum_due_inr']:,}")
+    c5.metric("Prior Broken PTP", "Yes" if acc["prior_broken_ptp"]["exists"] else "No")
 
     if st.button("Load Account & Ready Call"):
-        cfg_data["default_customer_name"] = cust_name
-        cfg_data["card_product"] = card_name
-        cfg_data["dpd_days"] = int(dpd_val)
-        cfg_data["prior_broken_ptp"]["exists"] = broken_ptp
-        cfg_path.write_text(json.dumps(cfg_data, indent=2))
+        cfg_data["active_account_id"] = selected_id
+        cfg_path.write_text(json.dumps(cfg_data, indent=2), encoding="utf-8")
         st.session_state["room_name"] = f"teller-{int(time.time())}"
-        st.success(f"Loaded CRM context for {cust_name} ({dpd_val} DPD). Click Start Call below.")
+        st.success(
+            f"Loaded static CRM context for {acc['customer_name']} "
+            f"({acc['dpd_days']} DPD, YOB {acc['year_of_birth']}). Click Start Call below."
+        )
 
     with st.expander("Live Demo Test Ideas (one unified agent handles all of these)", expanded=False):
         st.markdown(
-            "- **OTP Balance Gate:** Ask for your balance → bot refuses until you give OTP **4821**.\n"
+            f"- **Identity Balance Gate:** Ask for your balance → bot refuses until you confirm Year of Birth **{acc['year_of_birth']}**.\n"
             "- **Hinglish & Vague Dates:** Speak Hinglish and say *'next week dunga'* → bot stays in English and probes for an exact day.\n"
             "- **FAQs:** Ask about partial payment interest, overpayment, or payment modes.\n"
             "- **Inability to Pay:** Say *'I can't pay right now'* → bot asks brief reason for human callback.\n"
-            "- **Third-Party Pickup:** Say *'Main unki wife bol rahi hoon'* → immediate polite close, no debt disclosed.\n"
-            "- **Hardship / Abuse:** Mention hospital ICU, layoff, or abuse → immediate transfer + auto-hangup (no CSAT).\n"
-            "- **Silence / Gibberish:** Stay quiet 10s for check-in, or mumble twice for `Could-Not-Understand`."
+            "- **Third-Party Pickup:** Say *'Main unki wife/husband bol raha hoon'* → immediate polite close, no debt disclosed.\n"
+            "- **Hardship / Abuse / Fraud:** Mention hospital ICU, layoff, abuse, or unrecognized transaction → calm transfer + auto-hangup (no CSAT).\n"
+            "- **Silence / Gibberish:** Stay quiet 8s + 5s for check-in & auto-disconnect, or mumble twice for `Could-Not-Understand`."
         )
 
     lk_url = os.getenv("LIVEKIT_URL", "")
@@ -85,7 +91,7 @@ with tab_call:
         token = (
             api.AccessToken(lk_key, lk_secret)
             .with_identity(f"caller-{int(time.time())}")
-            .with_name(cust_name)
+            .with_name(acc["customer_name"])
             .with_grants(api.VideoGrants(room_join=True, room=st.session_state["room_name"]))
             .to_jwt()
         )
@@ -125,9 +131,17 @@ with tab_call:
                     endBtn.disabled = true;
                     endBtn.style.opacity = "0.5";
                   }});
+                  room.on(LivekitClient.RoomEvent.ParticipantDisconnected, () => {{
+                    statusEl.innerText = "Teller ended the call — saving outcome to Supabase...";
+                    room.disconnect();
+                  }});
+                  room.on(LivekitClient.RoomEvent.ActiveSpeakersChanged, (speakers) => {{
+                    const botSpeaking = speakers.some(p => p.identity !== room.localParticipant.identity);
+                    statusEl.innerText = botSpeaking ? "LIVE — Teller is speaking..." : "LIVE — Listening to you...";
+                  }});
                   await room.connect("{lk_url}", "{token}");
                   await room.localParticipant.setMicrophoneEnabled(true);
-                  statusEl.innerText = "LIVE — Speak now (English or Hinglish)";
+                  statusEl.innerText = "LIVE — Listening to you...";
                   startBtn.disabled = true;
                   endBtn.disabled = false;
                   endBtn.style.opacity = "1";
@@ -230,15 +244,9 @@ with tab_evals:
             adherence_fails=("adherence_pass", lambda s: (~s).sum()),
             outcome_capture_pct=("outcome_captured", lambda s: round(s.mean() * 100, 1)),
         ).reset_index()
-        st.subheader("v1 vs. v2 vs. v3 Side-by-Side")
+        st.subheader("v1 → v3.1 Side-by-Side")
         st.dataframe(summary, use_container_width=True)
         st.subheader("Full Scenario Breakdown")
         st.dataframe(edf, use_container_width=True)
     else:
         st.info("Run eval_runner.py first to populate eval_results.csv.")
-
-with tab_cfg:
-    cfg = Path("config/bank_config.json")
-    if cfg.exists():
-        st.subheader("Active Configurable Bank Policy (config/bank_config.json)")
-        st.json(json.loads(cfg.read_text()))

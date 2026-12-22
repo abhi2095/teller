@@ -1,12 +1,44 @@
 {
-  "bank_name": "Mumbai Bank",
-  "card_product": "Select Card",
-  "default_customer_name": "Priya Nair",
-  "dpd_days": 26,
-  "prior_broken_ptp": {
-    "exists": false,
-    "promised_date": "last Friday",
-    "promised_amount": "Rs 5,000"
+  "bank_name": "Tokyo Bank",
+  "card_product": "Select Credit Card",
+  "active_account_id": "rohan_kulkarni",
+  "crm_accounts": {
+    "priya_nair": {
+      "customer_name": "Priya Nair",
+      "dpd_days": 14,
+      "total_outstanding_inr": 14250,
+      "minimum_due_inr": 2850,
+      "year_of_birth": "1992",
+      "prior_broken_ptp": {
+        "exists": false,
+        "promised_date": "",
+        "promised_amount": ""
+      }
+    },
+    "vikram_mehta": {
+      "customer_name": "Vikram Mehta",
+      "dpd_days": 6,
+      "total_outstanding_inr": 8400,
+      "minimum_due_inr": 1680,
+      "year_of_birth": "1988",
+      "prior_broken_ptp": {
+        "exists": false,
+        "promised_date": "",
+        "promised_amount": ""
+      }
+    },
+    "rohan_kulkarni": {
+      "customer_name": "Rohan Kulkarni",
+      "dpd_days": 26,
+      "total_outstanding_inr": 22500,
+      "minimum_due_inr": 4500,
+      "year_of_birth": "1995",
+      "prior_broken_ptp": {
+        "exists": true,
+        "promised_date": "15 December 2026",
+        "promised_amount": "Rs 4,500"
+      }
+    }
   },
   "interest_rate_monthly_pct": 3.5,
   "late_fee_inr": 750,

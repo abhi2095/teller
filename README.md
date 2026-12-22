@@ -1,8 +1,8 @@
 # Teller — AI Outbound Credit Card Collections Voicebot
 
-Teller is an AI-powered outbound voice agent proof of concept (POC) designed to handle **1–30 DPD (Days Past Due)** credit card minimum payment reminders for **Mumbai Bank's Select Credit Card**.
+Teller is an AI outbound voice agent starter kit for building and demoing real-time voice workflows, pre-configured with a **1–30 DPD (Days Past Due)** credit card collections use case.
 
-The agent speaks strictly in **clear, natural English** while seamlessly understanding **Hindi and Hinglish** callers, enforcing strict privacy and compliance guardrails, and logging structured call outcomes with automated post-call compliance auditing.
+It demonstrates an end-to-end voice stack—speaking in **clear, natural English** while understanding **Hindi and Hinglish** callers, enforcing privacy and compliance guardrails, and logging structured call outcomes with automated post-call auditing and an ops dashboard.
 
 ## Architecture & Tech Stack
 
